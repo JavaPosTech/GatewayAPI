@@ -1,0 +1,14 @@
+services:
+  gatewayapi:
+    profiles: ["api"]
+    build: .
+    image: gatewayapi:1.0.0
+    container_name: GatewayAPI
+    ports:
+      - "9100:9100"
+    environment:
+      TZ: America/Sao_Paulo
+      SPRING_PROFILES_ACTIVE: prod
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
